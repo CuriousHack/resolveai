@@ -1,6 +1,7 @@
 import express from "express";
 import cors from "cors";
 import customerRoutes from "./routes/customer.routes.js";
+import orderRoutes from "./routes/order.routes.js";
 
 import { env } from "./config/env.js";
 import { supabase } from "./lib/supabase.js";
@@ -10,6 +11,8 @@ const app = express();
 app.use(cors());
 app.use(express.json());
 app.use("/api/customers", customerRoutes);
+app.use("/api/customers", customerRoutes);
+app.use("/api/orders", orderRoutes);
 
 // Basic API health check
 app.get("/health", (req, res) => {
